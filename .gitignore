@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.db
+images/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx

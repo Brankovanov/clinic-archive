@@ -1,0 +1,29 @@
+{
+  "name": "desktop",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "npm run build && electron .",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "argon2": "^0.45.2",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^6.0.2"
+  },
+  "build": {
+    "appId": "com.clinic.archive",
+    "productName": "Clinic Archive",
+    "files": [
+      "dist/**/*",
+      "../renderer/dist/**/*"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@clinic/synthetic-data",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node generate.mjs"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.2.0",
+    "sharp": "^0.35.6"
+  }
+}

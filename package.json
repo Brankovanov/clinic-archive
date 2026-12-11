@@ -1,0 +1,34 @@
+{
+  "name": "clinic-arhive",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently --kill-others --names renderer,electron \"npm run start --workspace=renderer\" \"wait-on http://localhost:4200 && cross-env ELECTRON_RENDERER_URL=http://localhost:4200 npm run dev --workspace=desktop\"",
+    "lint": "eslint \"apps/**/*.ts\" \"packages/**/*.ts\" \"tools/**/*.mjs\"",
+    "typecheck": "tsc -p apps/desktop/tsconfig.json --noEmit && tsc -p packages/shared/tsconfig.json --noEmit && tsc -p apps/renderer/tsconfig.app.json --noEmit",
+    "test": "vitest run --passWithNoTests packages/shared/src/index.spec.ts && npm run test --workspace=renderer -- --watch=false",
+    "check": "npm run lint && npm run typecheck && npm run test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "concurrently": "9.2.1",
+    "cross-env": "10.1.0",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.2.0",
+    "prettier": "3.10.2",
+    "typescript": "6.0.2",
+    "typescript-eslint": "8.75.0",
+    "vitest": "5.1.2",
+    "wait-on": "8.0.4"
+  }
+}
